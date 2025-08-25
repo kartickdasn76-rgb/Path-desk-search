@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patho Desk</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+    header { background: #1976d2; color: white; padding: 15px; font-size: 20px; font-weight: bold; }
+    nav { display: flex; background: #e0e0e0; }
+    nav button { flex: 1; padding: 12px; border: none; cursor: pointer; background: #e0e0e0; font-weight: bold; }
+    nav button.active { background: white; border-bottom: 3px solid #1976d2; }
+    section { padding: 20px; display: none; }
+    section.active { display: block; }
+
+    /* Search box */
+    .search-box {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #1976d2;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+    }
+    .search-box button {
+      margin-left: 10px;
+      padding: 10px 15px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+
+<header>❗ Patho Desk</header>
+
+<nav>
+  <button class="tab active" onclick="openTab('search')">Search</button>
+  <button class="tab" onclick="openTab('appointment')">Appointment</button>
+  <button class="tab" onclick="openTab('admin')">Admin Panel</button>
+</nav>
+
+<!-- Search Page -->
+<section id="search" class="active">
+  <h2>Search Test Name</h2>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search test..." onkeyup="filterTable()">
+    <button onclick="resetTable()">Refresh</button>
+  </div>
+  <table id="testTable">
+    <thead>
+      <tr>
+        <th>Test Name</th>
+        <th>MRP</th>
+        <th>Dis Rate</th>
+        <th>You Save</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Blood Sugar</td><td>300</td><td>10%</td><td>30</td></tr>
+      <tr><td>Cholesterol</td><td>500</td><td>20%</td><td>100</td></tr>
+      <tr><td>Urine Test</td><td>200</td><td>5%</td><td>10</td></tr>
+      <tr><td>ECG</td><td>800</td><td>15%</td><td>120</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Appointment Page -->
+<section id="appointment">
+  <h2>Appointment Page</h2>
+  <p>Appointment features আসবে এখানে।</p>
+</section>
+
+<!-- Admin Panel -->
+<section id="admin">
+  <h2>Admin Panel</h2>
+  <p>Permission & settings আসবে এখানে।</p>
+</section>
+
+<script>
+  function openTab(tabId) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    event.target.classList.add("active");
+  }
+
+  function filterTable() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("#testTable tbody tr");
+    rows.forEach(row => {
+      let text = row.cells[0].innerText.toLowerCase();
+      row.style.display = text.includes(input) ? "" : "none";
+    });
+  }
+
+  function resetTable() {
+    document.getElementById("searchInput").value = "";
+    filterTable();
+  }
+</script>
+
+</body>
+</html>
